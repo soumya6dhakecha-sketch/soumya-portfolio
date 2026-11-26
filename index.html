@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soumya Dhakecha – ECE Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f4;--panel:#ffffff;--ink:#12303a;--mute:#4c6770;--line:#c9d8d3;--sig:#0a8f7a;--cu:#b86a1c;--bad:#c23b3b;--wave:10,143,122;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e2530;--panel:#143342;--ink:#e8f1ee;--mute:#9db8bf;--line:#2a4b5a;--sig:#3fe0c0;--cu:#e8a65d;--bad:#ff7a7a;--wave:63,224,192}}
+:root[data-theme="dark"]{--bg:#0e2530;--panel:#143342;--ink:#e8f1ee;--mute:#9db8bf;--line:#2a4b5a;--sig:#3fe0c0;--cu:#e8a65d;--bad:#ff7a7a;--wave:63,224,192}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+nav{position:sticky;top:env(safe-area-inset-top,0px);display:flex;gap:1.2rem;justify-content:flex-end;padding:.8rem 1.5rem;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--sig)}
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;padding:2rem 1.5rem}
+#wave{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;max-width:900px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap-reverse}
+.hero-txt{flex:1 1 360px}
+.photo{position:relative;width:min(280px,70vw);aspect-ratio:1;flex:0 0 auto;margin:0 auto}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid var(--panel);position:relative;z-index:1;animation:float 5s ease-in-out infinite}
+.photo::before,.photo::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px dashed var(--sig);animation:spin 18s linear infinite}
+.photo::after{inset:-26px;border:2px solid var(--cu);border-color:var(--cu) transparent transparent transparent;animation-duration:7s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+h1{font-size:clamp(2.6rem,9vw,6rem);line-height:1;margin:0 0 1rem;font-weight:800;letter-spacing:-.03em}
+h1 span{display:inline-block;animation:drop .7s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes drop{from{opacity:0;transform:translateY(-.6em) scaleY(1.4)}to{opacity:1;transform:none}}
+.role{font-size:1.25rem;color:var(--mute);margin:0 0 1.5rem}
+.role b{color:var(--sig)}
+.cur{display:inline-block;width:.6ch;height:1.1em;background:var(--sig);vertical-align:-.15em;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:6px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border:2px solid var(--sig);color:var(--ink);background:transparent;transition:transform .15s,background .15s}
+.btn.pri{background:var(--sig);color:var(--bg)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--cu);outline-offset:3px}
+section{max-width:900px;margin:0 auto;padding:4rem 1.5rem}
+h2{font-size:2rem;margin:0 0 1.5rem;letter-spacing:-.02em}
+h2::after{content:"";display:block;height:3px;width:56px;background:var(--cu);margin-top:.5rem;border-radius:2px}
+p{max-width:68ch}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;padding:0;list-style:none}
+.chips li{padding:.45rem .9rem;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);font-weight:600;transition:border-color .2s,transform .2s,color .2s}
+.chips li:hover{border-color:var(--sig);color:var(--sig);transform:translateY(-3px) rotate(-1.5deg)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.fact{padding:1.2rem;background:var(--panel);border-left:4px solid var(--sig);border-radius:4px}
+.fact small{color:var(--mute);display:block}
+.fact strong{font-size:1.15rem}
+.game{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem}
+.hud{display:flex;justify-content:space-between;font-weight:600;margin-bottom:.6rem;flex-wrap:wrap;gap:.4rem}
+#g{display:block;width:100%;max-width:560px;margin:0 auto;aspect-ratio:7/4;background:var(--bg);border:1px solid var(--line);border-radius:6px;touch-action:none}
+.hint{color:var(--mute);font-size:.9rem;margin:.6rem 0 0}
+footer{text-align:center;padding:2rem 1rem 3rem;color:var(--mute)}
+#theme{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:6;border-radius:50%;width:44px;height:44px;padding:0;background:var(--panel)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><a href="#about">About</a><a href="#skills">Focus</a><a href="#game">Play</a><a href="#contact">Contact</a></nav>
+
+<header class="hero">
+<canvas id="wave" aria-hidden="true"></canvas>
+<div class="hero-in">
+<div class="hero-txt">
+<h1 id="name" aria-label="Soumya Dhakecha"></h1>
+<p class="role">Electronics &amp; Communication Engineering student<br><b id="type"></b><span class="cur"></span></p>
+<div class="btns"><a class="btn pri" href="#game">Play the game</a><a class="btn" href="tel:+916354433724">Call me</a></div>
+</div>
+</div>
+<div class="photo"><img src="profile.png" alt="Photo of Soumya Dhakecha"></div>
+</div>
+</header>
+
+<section id="about">
+<h2>About me</h2>
+<p>I’m Soumya Dhakecha, a student of Electronics and Communication Engineering (ECE). I enjoy understanding how signals travel through circuits, how devices talk to each other, and how small pieces of hardware turn into useful products.</p>
+<div class="facts" style="margin-top:1.5rem">
+<div class="fact"><small>Name</small><strong>Soumya Dhakecha</strong></div>
+<div class="fact"><small>Branch</small><strong>ECE</strong></div>
+<div class="fact"><small>Mobile</small><strong>6354433724</strong></div>
+</div>
+</section>
+
+<section id="skills">
+<h2>Areas I focus on</h2>
+<ul class="chips">
+<li>Digital electronics</li><li>Analog circuits</li><li>Embedded systems</li><li>Microcontrollers</li><li>Communication systems</li><li>Signals &amp; systems</li><li>VLSI basics</li><li>Circuit simulation</li>
+</ul>
+</section>
+
+<section id="game">
+<h2>Signal Catcher</h2>
+<p>Catch the clean signals. Dodge the noise. Three hits of noise and the connection drops.</p>
+<div class="game">
+<div class="hud"><span>Score: <b id="sc">0</b></span><span>Best: <b id="bs">0</b></span><span>Lives: <b id="lv">3</b></span></div>
+<canvas id="g" width="700" height="400" tabindex="0" aria-label="Signal Catcher game"></canvas>
+<p class="hint">Move with ← → keys, or drag with mouse or finger. Press Space or tap the game to start.</p>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>Want to talk about electronics, projects, or opportunities? Call me on <a href="tel:+916354433724" style="color:var(--sig);font-weight:600">6354433724</a>.</p>
+</section>
+
+<footer>© Soumya Dhakecha · ECE</footer>
+<button id="theme" class="btn" aria-label="Toggle theme">◐</button>
+
+<script>
+/* name animation */
+(function(){
+  var n=document.getElementById('name'),t='Soumya Dhakecha';
+  t.split('').forEach(function(c,i){var s=document.createElement('span');s.textContent=c===' '?'\u00a0':c;s.style.animationDelay=(i*60)+'ms';s.setAttribute('aria-hidden','true');n.appendChild(s)});
+  var words=['Circuits. Signals. Systems.','Curious about embedded design.','Building, testing, learning.'],wi=0,ci=0,del=false,el=document.getElementById('type');
+  function tick(){var w=words[wi];ci+=del?-1:1;el.textContent=w.slice(0,ci);var d=del?30:70;
+    if(!del&&ci===w.length){del=true;d=1400}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;d=300}
+    setTimeout(tick,d)}
+  tick();
+  document.getElementById('theme').onclick=function(){var r=document.documentElement,dark=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0e2530';r.setAttribute('data-theme',dark?'light':'dark')};
+})();
+/* oscilloscope background */
+(function(){
+  var c=document.getElementById('wave'),x=c.getContext('2d'),w,h,mx=.5,tt=0;
+  function rs(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight}
+  rs();addEventListener('resize',rs);
+  c.parentNode.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();mx=(e.clientX-r.left)/r.width});
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function draw(){
+    var col=getComputedStyle(document.documentElement).getPropertyValue('--wave').trim();
+    x.clearRect(0,0,w,h);x.strokeStyle='rgba('+col+',.12)';x.lineWidth=1;
+    for(var gx=0;gx<w;gx+=48){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,h);x.stroke()}
+    for(var gy=0;gy<h;gy+=48){x.beginPath();x.moveTo(0,gy);x.lineTo(w,gy);x.stroke()}
+    for(var k=0;k<3;k++){
+      x.beginPath();x.lineWidth=2-k*.5;x.strokeStyle='rgba('+col+','+(.7-k*.22)+')';
+      var f=.006+k*.004+mx*.01,a=h*(.12-k*.025);
+      for(var i=0;i<=w;i+=4){var y=h*.72+Math.sin(i*f+tt*(1+k*.5))*a+Math.sin(i*f*2.7+tt*2)*a*.25;i?x.lineTo(i,y):x.moveTo(i,y)}
+      x.stroke();
+    }
+    tt+=.02;if(!still)requestAnimationFrame(draw)
+  }
+  draw();
+})();
+/* game */
+(function(){
+  var c=document.getElementById('g'),x=c.getContext('2d'),W=700,H=400;
+  var sc=document.getElementById('sc'),bs=document.getElementById('bs'),lv=document.getElementById('lv');
+  var best=0,st='idle',p,items,score,lives,spawn,spd,last;
+  function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+  function reset(){p={x:W/2,w:100,tx:W/2};items=[];score=0;lives=3;spawn=0;spd=2.4;sc.textContent=0;lv.textContent=3}
+  function start(){reset();st='play';c.focus()}
+  var keys={};
+  addEventListener('keydown',function(e){
+    if(['ArrowLeft','ArrowRight',' '].indexOf(e.key)>-1&&document.activeElement===c)e.preventDefault();
+    keys[e.key]=1;if(e.key===' '&&st!=='play'&&document.activeElement===c)start()});
+  addEventListener('keyup',function(e){keys[e.key]=0});
+  function pos(e){var r=c.getBoundingClientRect();p.tx=(e.clientX-r.left)/r.width*W}
+  c.addEventListener('pointermove',function(e){if(st==='play')pos(e)});
+  c.addEventListener('pointerdown',function(e){if(st!=='play')start();else pos(e)});
+  function end(){st='over';if(score>best){best=score;bs.textContent=best}}
+  function upd(dt){
+    if(keys.ArrowLeft)p.tx-=9*dt;if(keys.ArrowRight)p.tx+=9*dt;
+    p.tx=Math.max(p.w/2,Math.min(W-p.w/2,p.tx));p.x+=(p.tx-p.x)*Math.min(1,.3*dt);
+    spawn-=dt;
+    if(spawn<=0){items.push({x:30+Math.random()*(W-60),y:-20,bad:Math.random()<.35,ph:Math.random()*6});spawn=Math.max(22,60-score*.8)}
+    for(var i=items.length-1;i>=0;i--){var o=items[i];o.y+=spd*dt;o.ph+=.15*dt;
+      if(o.y>H-44&&o.y<H-14&&Math.abs(o.x-p.x)<p.w/2+8){
+        if(o.bad){lives--;lv.textContent=lives;if(lives<=0)end()}else{score++;sc.textContent=score;spd=2.4+score*.06}
+        items.splice(i,1)}
+      else if(o.y>H+20){items.splice(i,1)}}
+  }
+  function draw(){
+    x.clearRect(0,0,W,H);
+    x.strokeStyle=css('--line');x.lineWidth=1;
+    for(var gx=0;gx<W;gx+=50){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,H);x.stroke()}
+    if(p){
+      x.fillStyle=css('--cu');x.fillRect(p.x-p.w/2,H-30,p.w,10);
+      x.fillRect(p.x-3,H-40,6,12);
+      items.forEach(function(o){
+        if(o.bad){x.strokeStyle=css('--bad');x.lineWidth=3;x.beginPath();
+          for(var k=-14;k<=14;k+=4){var yy=o.y+(k%8===0?-8:8)*Math.sin(o.ph);k===-14?x.moveTo(o.x+k,yy):x.lineTo(o.x+k,yy)}x.stroke()}
+        else{x.fillStyle=css('--sig');x.beginPath();x.arc(o.x,o.y,10+Math.sin(o.ph)*1.5,0,6.3);x.fill();
+          x.strokeStyle=css('--sig');x.globalAlpha=.35;x.lineWidth=2;x.beginPath();x.arc(o.x,o.y,17,0,6.3);x.stroke();x.globalAlpha=1}
+      })}
+    if(st!=='play'){
+      x.fillStyle=css('--bg');x.globalAlpha=.8;x.fillRect(0,0,W,H);x.globalAlpha=1;
+      x.fillStyle=css('--ink');x.textAlign='center';x.font='700 34px "Bricolage Grotesque",sans-serif';
+      x.fillText(st==='over'?'Connection lost – score '+score:'Signal Catcher',W/2,H/2-8);
+      x.font='600 18px "Bricolage Grotesque",sans-serif';x.fillStyle=css('--mute');
+      x.fillText(st==='over'?'Tap or press Space to retry':'Tap or press Space to start',W/2,H/2+28)}
+  }
+  function loop(t){var dt=Math.min(3,(t-(last||t))/16.67);last=t;if(st==='play')upd(dt);draw();requestAnimationFrame(loop)}
+  reset();st='idle';requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
